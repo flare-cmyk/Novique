@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novique | Discover Better. Choose Smarter.</title>
+<meta name="description" content="Novique — an interactive hub of original best-seller buying guides, comparison checklists and practical shopping advice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#151009; --ink:#f6efe3; --muted:#c8b89a; --faint:#8d7c5f;
+  --gold:#e8bd55; --gold2:#b8860b; --gold3:#8a6408; --goldsoft:rgba(232,189,85,.12);
+  --line:rgba(232,189,85,.18); --glow:0 0 34px rgba(232,189,85,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(900px 520px at 10% -8%, rgba(232,189,85,.13), transparent 60%),
+  radial-gradient(820px 520px at 96% 22%, rgba(184,134,11,.12), transparent 60%),
+  radial-gradient(760px 620px at 50% 112%, rgba(232,189,85,.08), transparent 60%),
+  var(--bg)}
+/* fine grain overlay */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;line-height:1.22;margin:0 0 .6em}
+p{margin:0 0 1em}
+a{color:#efd08a;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
+
+/* prominent gold scrollbar (replaces the default browser bar) */
+html{scrollbar-width:thin;scrollbar-color:#d8a52e #120e0a}
+::-webkit-scrollbar{width:15px}
+::-webkit-scrollbar-track{background:#120e0a;border-left:1px solid rgba(232,189,85,.12)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#f3d98b,#c89a34 55%,#8a6408);border-radius:10px;border:3px solid #120e0a;box-shadow:0 0 10px rgba(232,189,85,.35)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#ffe9b0,#d8a52e 55%,#a5781a)}
+
+#scroll-progress{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,#8a6408,#f3d98b,#e8bd55);box-shadow:0 0 14px rgba(232,189,85,.55);z-index:80}
+
+/* ---------- Floating line-art products on a dark stage ---------- */
+#floats{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(232,189,85,.10),transparent 65%);filter:blur(46px);animation:orbFloat 19s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(26px,-30px) scale(1.08)}}
+.flo{position:absolute;will-change:transform;color:#e8bd55}
+.flo i{display:block;animation:bobFloat var(--t,9s) ease-in-out infinite;filter:drop-shadow(0 0 9px rgba(232,189,85,.38))}
+@keyframes bobFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+.dust{position:absolute;border-radius:50%;background:#f3d98b;opacity:.22;animation:twinkle var(--d,6s) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.06;transform:translateY(0)}50%{opacity:.4;transform:translateY(-9px)}}
+#spotlight{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(540px circle at var(--mx,50%) var(--my,30%), rgba(232,189,85,.07), transparent 65%)}
+
+/* ---------- Navigation ---------- */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(10,9,8,.74);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 22px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.logo-mark{height:38px;width:auto;filter:drop-shadow(0 6px 14px rgba(232,189,85,.30))}
+.brand strong{font-family:"Source Serif 4",serif;font-size:1.25rem;letter-spacing:.03em}
+.brand small{display:block;font-size:.66rem;font-weight:600;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{color:var(--muted);padding:8px 13px;border-radius:10px;font-weight:600;font-size:.92rem;position:relative}
+nav.menu a span{display:inline}
+nav.menu a:hover{color:var(--ink);background:var(--goldsoft);text-decoration:none}
+nav.menu a.active{color:var(--gold)}
+nav.menu a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;background:var(--gold);border-radius:2px;box-shadow:var(--glow)}
+
+/* ---------- Views ---------- */
+[data-view]{display:none;position:relative;z-index:2}
+[data-view].active{display:block;animation:viewIn .5s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero (open layout, no panel) ---------- */
+.hero{margin:38px 0 16px;padding:26px 2px;position:relative}
+.hero-logo{width:min(320px,70%);height:auto;display:block;margin-bottom:24px;animation:bob 7s ease-in-out infinite;filter:drop-shadow(0 20px 36px rgba(232,189,85,.28))}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-kicker{display:block;color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem);max-width:780px}
+.hero h1 .em{background:linear-gradient(120deg,#f3d98b,var(--gold) 55%,#caa14a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.07rem;color:var(--muted);max-width:680px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(145deg,#f3d98b,var(--gold) 45%,#c89a34);color:#241804;font-weight:800;padding:13px 22px;border-radius:13px;font-size:.95rem;border:1px solid #c89a34;box-shadow:0 6px 0 #6b4e08,0 16px 32px rgba(232,189,85,.26);transition:transform .12s,box-shadow .12s}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6b4e08,0 8px 16px rgba(232,189,85,.22)}
+.btn.ghost{background:transparent;color:#efd08a;border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--goldsoft)}
+
+/* ---------- Sections ---------- */
+.section{margin:42px 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2,.section-head h1{font-size:1.7rem;margin:0}
+.section-head a{font-size:.88rem;font-weight:700}
+.section-sub{color:var(--muted);max-width:700px;margin-bottom:18px}
+
+/* ---------- Rows (no cards) ---------- */
+.rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:54px 1fr auto;gap:18px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--line);color:var(--ink);transition:transform .24s ease}
+.row:hover{transform:translateX(8px)}
+.row .glyph{width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:var(--gold);transition:transform .26s}
+.row:hover .glyph{transform:rotateY(14px) scale(1.08)}
+.row .rbody h3{font-size:1.13rem;margin:0 0 4px;transition:color .2s}
+.row:hover .rbody h3{color:#f3d98b}
+.row .rbody p{font-size:.92rem;color:var(--muted);margin:0;max-width:620px}
+.row .rarrow{color:var(--faint);font-weight:700;transition:transform .22s,color .22s}
+.row:hover .rarrow{color:var(--gold);transform:translateX(5px)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#efd08a;margin-bottom:6px}
+.meta{font-size:.8rem;color:var(--faint);display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.meta span{display:inline}
+.step-num{font-family:"Source Serif 4",serif;font-size:1.7rem;font-weight:900;color:var(--gold);text-shadow:var(--glow)}
+
+/* ---------- Article ---------- */
+.article{max-width:780px;margin:38px auto}
+.article-head{margin-bottom:24px}
+.article-head h1{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.article-body h2{font-size:1.32rem;margin:32px 0 12px;padding-top:14px;border-top:1px solid var(--line);color:#f3d98b}
+.article-body ul.check{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-direction:column;gap:9px}
+.article-body ul.check li{padding:8px 12px 8px 34px;position:relative;font-size:.96rem}
+.article-body ul.check li::before{content:"✓";position:absolute;left:12px;color:var(--gold);font-weight:800}
+.qa{padding:12px 0 12px 20px;border-left:2px solid var(--gold);margin:0 0 14px}
+.qa h4{font-size:1.02rem;margin-bottom:6px;color:#f3d98b}
+.qa p{font-size:.93rem;color:var(--muted);margin:0}
+.article-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.article-nav a{font-size:.9rem;font-weight:700}
+
+/* ---------- Static pages ---------- */
+.page{max-width:820px;margin:38px auto}
+.page h1{font-size:clamp(1.9rem,4vw,2.6rem)}
+.prose h2{font-size:1.28rem;margin-top:28px;color:#f3d98b}
+.prose ul{padding-left:22px;color:var(--muted)}
+.note{border-left:2px solid var(--gold);padding:6px 18px;margin:22px 0}
+.note p:last-child{margin-bottom:0}
+.page ul li{margin-bottom:8px;color:var(--muted)}
+.page ul li span{color:var(--ink)}
+
+/* ---------- Footer ---------- */
+footer{margin-top:60px;border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(184,134,11,.08));position:relative;z-index:2}
+footer .wrap{padding:34px 22px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px}
+footer h4{color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:.95rem;margin-bottom:12px;letter-spacing:.08em;text-transform:uppercase}
+footer a{color:var(--muted);font-size:.88rem;display:block;margin-bottom:8px}
+footer a:hover{color:var(--gold)}
+footer .fine{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;font-size:.8rem;color:var(--faint)}
+footer .fine p{margin:5px 0}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand img{height:34px}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.spark{position:fixed;z-index:60;width:7px;height:7px;border-radius:50%;background:var(--gold);pointer-events:none;box-shadow:0 0 12px var(--gold)}
+
+@media (max-width:720px){
+  .hero{padding:20px 2px}
+  .row{grid-template-columns:42px 1fr;gap:12px}
+  .row .rarrow{display:none}
+  .flo{opacity:.22}
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="spotlight"></div>
+<div id="floats" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home">
+      <img class="logo-mark" src="assets/novique-mark.png" alt="Novique emblem">
+      <span><strong>Novique</strong><small>Discover Better. Choose Smarter.</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#home" data-nav="home"><span>Home</span></a>
+      <a href="#categories" data-nav="categories"><span>Categories</span></a>
+      <a href="#guides" data-nav="guides"><span>All Guides</span></a>
+      <a href="#about" data-nav="about"><span>About</span></a>
+      <a href="#contact" data-nav="contact"><span>Contact</span></a>
+      <a href="#disclosure" data-nav="disclosure"><span>Disclosure</span></a>
+      <a href="#privacy" data-nav="privacy"><span>Privacy</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<section data-view id="home" class="active">
+  <div class="hero">
+    <img class="hero-logo" src="assets/novique-logo.png" alt="Novique — Discover Better. Choose Smarter.">
+    <span class="hero-kicker">Independent buying advice · Discover Better. Choose Smarter.</span>
+    <h1>Find what's actually worth buying <span class="em">among today's best sellers.</span></h1>
+    <p class="lead">Novique turns popular best-seller lists into clear, human-written guides: what to compare, what to avoid paying extra for, and which features matter for your real everyday use.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#guides"><span>Browse all guides</span></a>
+      <a class="btn ghost" href="#categories"><span>Explore categories</span></a>
+    </div>
+    <div class="note">
+      <p><strong>Affiliate disclosure:</strong> Novique participates in the Amazon Associates Program. As an Amazon Associate we earn from qualifying purchases. This never changes our advice. See the <a href="#disclosure">full disclosure</a>.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Popular categories</h2><a href="#categories"><span>View all →</span></a></div>
+    <div class="rows" id="home-cats"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>Latest guides</h2><a href="#guides"><span>All guides →</span></a></div>
+    <p class="section-sub">Hover a row to feel the tilt; every guide ends with a practical checklist and common buyer questions.</p>
+    <div class="rows" id="home-latest"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h2>How Novique picks a guide</h2></div>
+    <div class="rows" id="home-steps"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY OVERVIEW ================= -->
+<section data-view id="categories">
+  <div class="section" style="margin-top:36px">
+    <div class="section-head"><h1>Browse by category</h1></div>
+    <p class="section-sub">Each category collects our latest guides, comparison checklists and buying notes. Start with the area you're shopping for, then read the guide before comparing products.</p>
+    <div class="rows" id="cat-index"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: ELECTRONICS ================= -->
+<section data-view id="cat-electronics">
+  <div class="page">
+    <span class="tag">Electronics</span>
+    <h1>Electronics buying guides</h1>
+    <p>Electronics categories move fast, and a high best-seller rank usually means aggressive pricing or a large installed base — not necessarily the best fit for you. Our guides focus on matching the device to the task: commuting audio, focused work, reading at night, or a home that answers voice commands.</p>
+    <p>Before comparing specs, decide your budget ceiling and the one job the device must do well. Most buyers are happier paying for a known mid-range model that covers that job than chasing flagship extras they never use.</p>
+    <div class="note"><strong>Before you compare:</strong> list three must-have features, two nice-to-haves, and anything you dislike about your current device. That short list prevents spec-overload decisions.</div>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-headphones,art-laptops,art-smarthome,art-ereaders"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: HOME & KITCHEN ================= -->
+<section data-view id="cat-home">
+  <div class="page">
+    <span class="tag">Home &amp; Kitchen</span>
+    <h1>Home &amp; Kitchen buying guides</h1>
+    <p>Kitchen appliances compete on counter space, noise, ease of cleaning and how often you'll actually use them — in that order for most households. Popular best sellers in this space tend to be compact models with simple controls; premium units add capacity and programs that many kitchens never fully use.</p>
+    <p>Measure your counter, your power outlets and your dishwasher rack before ordering. A device that looks small in a photo can dominate a small kitchen, and accessories that aren't dishwasher-safe quickly become chores.</p>
+    <div class="note"><strong>Kitchen rule of thumb:</strong> buy the version that fits your typical portion size. Oversized cooking appliances cook fewer, better meals than small appliances crammed beyond capacity.</div>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-airfryer,art-coffee,art-wfh"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: BEAUTY ================= -->
+<section data-view id="cat-beauty">
+  <div class="page">
+    <span class="tag">Beauty &amp; Personal Care</span>
+    <h1>Beauty &amp; skincare guides</h1>
+    <p>Skincare best sellers are often products with simple, effective routines behind them rather than elaborate multi-step regimens. A solid beginner routine typically rests on three layers: a gentle cleanser, a moisturizer suited to your skin type, and sunscreen during the day. Actives such as retinol or acids are added one at a time, slowly.</p>
+    <p>Ingredient lists matter more than branded marketing claims, and patch testing a new product for a few days on a small area prevents unpleasant surprises. Save reviews mentioning similar skin types rather than trusting star ratings alone.</p>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-skincare"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: BOOKS ================= -->
+<section data-view id="cat-books">
+  <div class="page">
+    <span class="tag">Books &amp; Reading</span>
+    <h1>Books, e-readers and reading gifts</h1>
+    <p>The right reading device depends on where you read: a dedicated e-reader excels at outdoor and nighttime reading with long battery life, while a tablet suits graphic novels, magazines and audiobook switching. Book lovers also appreciate small practical gifts that improve the reading experience rather than more unread books.</p>
+    <p>When choosing a reading device, weight, glare performance and battery weeks matter more than storage for most text readers. For gifts, bookmarks, reading lights and sturdy book sleeves pair well with a chosen title.</p>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-ereaders,art-gifts-readers"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: OUTDOORS / FITNESS ================= -->
+<section data-view id="cat-outdoors">
+  <div class="page">
+    <span class="tag">Sports &amp; Fitness</span>
+    <h1>Sports and home-fitness guides</h1>
+    <p>Home fitness purchases are most successful when they support a habit you already do, not equipment intended to create one from scratch. Begin with a small set of versatile items, exercise consistently for several weeks, and only then add specialized gear such as weight racks or dedicated machines.</p>
+    <p>Space, noise for neighbours below, and storage after workouts should be checked before purchase. Foldable and multi-purpose equipment suits small homes better than large single-purpose stations.</p>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-fitness"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: TOYS ================= -->
+<section data-view id="cat-toys">
+  <div class="page">
+    <span class="tag">Toys &amp; Games</span>
+    <h1>Toys and games by age</h1>
+    <p>Toys keep children engaged when they match current developmental skills with a small stretch of challenge. Age labels on packaging are a starting point; a child's fine motor skills, interests and safety constraints matter more than the box number. Prioritize open-ended toys that support several ways of playing over single-purpose electronic gimmicks.</p>
+    <p>Check small-particle warnings for children under three, prefer toys that can be wiped clean, and keep battery compartments secured with screws for younger ages.</p>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-toys-age"></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: FASHION ================= -->
+<section data-view id="cat-fashion">
+  <div class="page">
+    <span class="tag">Fashion &amp; Accessories</span>
+    <h1>Wardrobe staples and accessories</h1>
+    <p>Clothing best sellers usually win on basics: t-shirts, socks, layering pieces and outerwear that fit a wide range of body types. Fabric composition determines how a basic item feels after washing — natural fibres breathe, synthetic blends stretch and resist wrinkles, and blends between the two balance both. Read size charts rather than relying on your usual brand size, because sizing varies across sellers.</p>
+    <p>Accessories such as bags, belts and watches are easier choices because fit is less central; focus on material quality, closure hardware and everyday capacity. For gifts in this category, neutral colours and adjustable sizes reduce the risk of a miss.</p>
+    <ul class="check">
+      <li>Check the size chart and recent reviews mentioning fit accuracy.</li>
+      <li>Inspect fabric percentages and washing instructions before ordering.</li>
+      <li>For gifts, choose adjustable or neutral items to avoid fit issues.</li>
+    </ul>
+    <div class="note">Related practical guides: <a href="#art-wfh">work-from-home staples</a> and <a href="#art-fitness">activity basics</a>.</div>
+  </div>
+</section>
+
+<!-- ================= CATEGORY: OFFICE ================= -->
+<section data-view id="cat-office">
+  <div class="page">
+    <span class="tag">Home Office</span>
+    <h1>Home-office and remote-work guides</h1>
+    <p>A productive workspace comes from ergonomics and order, not expensive gadgets. The core checklist covers a desk surface that supports your laptop and notes, a chair that keeps feet flat on the floor, lighting that reduces screen glare, and cables managed so nothing rolls underfoot. Peripheral purchases — monitor arms, keyboards, webcams — come after the basics are stable.</p>
+    <p>Test each addition against a full workday: if a device worsens posture, heat or noise, it will be abandoned within weeks. Our guides prioritize items that improve focus and comfort on ordinary days.</p>
+    <h2 style="margin-top:26px">Guides in this category</h2>
+    <div class="rows" data-list="art-wfh,art-laptops"></div>
+  </div>
+</section>
+
+<!-- ================= GUIDES INDEX ================= -->
+<section data-view id="guides">
+  <div class="section" style="margin-top:36px">
+    <div class="section-head"><h1>All buying guides</h1><a href="#home"><span>← Back home</span></a></div>
+    <p class="section-sub">Every guide lists the features to compare, a practical checklist, and common buyer questions — no paid ranking, no sponsored placements.</p>
+    <div class="rows" id="guide-index"></div>
+  </div>
+</section>
+
+<!-- ================= ARTICLES ================= -->
+
+<section data-view id="art-methodology" data-title="How We Read Best-Seller Ranks">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Methodology</span>
+      <h1>How to Read Amazon Best-Seller Ranks Without Being Misled</h1>
+      <div class="meta"><span>December 8, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>A best-seller number looks authoritative, but it measures recent sales speed rather than product quality. A book can spike to number one after a mention on social media, then disappear within days; a durable, well-reviewed item may sit at a lower rank while steadily selling. Learning to read the rank alongside other signals separates the genuinely useful products from the temporary trends.</p>
+      <h2>What the rank actually reflects</h2>
+      <p>Best-seller rank is updated frequently and moves with short-term demand. Seasonal items surge before holidays, newly released gadgets jump on launch week, and discounted items climb during promotions. A high rank on any given day therefore tells you what people are buying <em>this week</em>, not what performs best over years of use.</p>
+      <h2>The five signals worth checking after the rank</h2>
+      <ul class="check">
+        <li><strong>Overall rating plus distribution:</strong> a 4.7 average from 8,000 reviews means more than a 4.8 from 60 reviews. Look at the percentage of one- and two-star ratings rather than only the headline score.</li>
+        <li><strong>Review recency:</strong> sort reviews by most recent. Materials and supplier changes mean a five-year-old review can describe a different product than the one sold today.</li>
+        <li><strong>Verified purchase wording:</strong> detailed reviews describing daily use beat generic five-star praise, and reviewers noting the size, weight or setup give practical evidence.</li>
+        <li><strong>Consistent complaints:</strong> if ten independent reviews mention the same flaw — short battery, flimsy hinge, difficult cleaning — assume it applies to you.</li>
+        <li><strong>Spec match to your use case:</strong> compare the technical specs against your actual environment: room size, power type, compatibility, portability needs and budget.</li>
+      </ul>
+      <h2>A simple decision routine</h2>
+      <p>Start from the category, narrow to two or three models that fit your must-have features, then read the most recent negative reviews before comparing prices. Novique's guides follow this routine for each category, and we keep advice at the feature-comparison level so you can apply it to any listing you're considering.</p>
+      <div class="qa"><h4>Does a low rank mean the product is bad?</h4><p>No. Lower ranks often reflect a niche audience or steady off-peak sales; a well-made specialty item rarely hits the overall top ranks.</p></div>
+      <div class="qa"><h4>Are star ratings alone reliable?</h4><p>Useful only with review count and recency. A high average from a tiny review set can change quickly after more buyers weigh in.</p></div>
+      <div class="qa"><h4>Should I avoid sponsored or promoted listings entirely?</h4><p>Not entirely, but apply the same five checks above; paid placement explains visibility, not quality.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-headphones"><span>Next: Headphones guide →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-headphones" data-title="Wireless Headphones Buying Guide">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Electronics</span>
+      <h1>Wireless Headphones Buying Guide: 9 Things to Compare</h1>
+      <div class="meta"><span>December 5, 2026</span><span>7 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Headphones are one of the most competitive best-seller categories, and the gap between models usually comes down to comfort and battery rather than dramatic sound differences at mainstream prices. Before browsing rankings, decide whether you need over-ear comfort for long sessions, on-ear portability, or earbuds for workouts and commuting.</p>
+      <h2>Compare these nine points</h2>
+      <ul class="check">
+        <li><strong>Wearing style:</strong> over-ear cushions pressure on ears less; earbuds suit movement and small bags.</li>
+        <li><strong>Battery life in hours:</strong> check real-world claims with noise cancelling on, not the marketing number with it off.</li>
+        <li><strong>Charging interface and case size</strong> for buds: USB-C and a pocketable case matter day to day.</li>
+        <li><strong>Microphone quality for calls:</strong> read reviews that mention work calls specifically.</li>
+        <li><strong>Noise cancellation vs. transparency mode:</strong> useful in transit; less needed in a quiet home office.</li>
+        <li><strong>Multipoint pairing</strong> to switch between laptop and phone without reconnecting.</li>
+        <li><strong>Fit security during exercise</strong> if you sweat or run; look for wing or ear-tip design notes.</li>
+        <li><strong>Water resistance rating</strong> for sports use.</li>
+        <li><strong>Foldability and included pouch</strong> if headphones travel in your bag daily.</li>
+      </ul>
+      <h2>Budget logic by use case</h2>
+      <p>For casual music and podcasts, mid-range models already deliver strong sound. Spend more when noise cancelling, call clarity or multi-device switching are daily requirements. Save premium features for situations you genuinely encounter every week rather than the occasional flight.</p>
+      <div class="qa"><h4>Over-ear or earbuds for office work?</h4><p>Over-ear models stay comfortable over several hours and block ambient sound; earbuds win on portability and are easier to share space with colleagues in shared rooms.</p></div>
+      <div class="qa"><h4>How important is active noise cancelling?</h4><p>Very high-value on noisy commutes and flights; marginal in quiet indoor rooms where simple isolation suffices.</p></div>
+      <div class="qa"><h4>Wired or wireless as a backup?</h4><p>Many wireless sets support a cable for low-power days; check that the model includes or accepts one before relying on it.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-airfryer"><span>Next: Air fryers →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-airfryer" data-title="Air Fryer Buying Guide">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Home &amp; Kitchen</span>
+      <h1>Air Fryers and Healthy Cooking Appliances: What to Know Before You Buy</h1>
+      <div class="meta"><span>December 2, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Air fryers are essentially compact convection ovens, and their best-selling models share predictable traits: simple controls, a non-stick basket that lifts out, and a footprint close to the food it cooks. The common mistake is choosing capacity based on family size while ignoring counter depth and the cleaning routine.</p>
+      <h2>Checklist before you order</h2>
+      <ul class="check">
+        <li><strong>Capacity in litres/quarts</strong> matched to typical portions; crowded baskets cook unevenly.</li>
+        <li><strong>Basket coating and dishwasher safety</strong>; removable, dishwasher-safe parts reduce daily friction.</li>
+        <li><strong>Controls:</strong> dial knobs are forgiving and easy to clean; digital presets help beginners but add more parts to fail.</li>
+        <li><strong>Size and cord reach</strong>; measure the counter space and nearby socket before purchase.</li>
+        <li><strong>Noise and venting:</strong> convection fans move air; place the unit away from walls and curtains.</li>
+        <li><strong>Watts and preheating time</strong>; higher wattage recovers temperature faster between batches.</li>
+      </ul>
+      <h2>Beyond the air fryer</h2>
+      <p>Toaster ovens overlap heavily with air fryer functions and suit browning multiple trays; microwaves handle reheating fastest; electric grills suit small balconies. Don't buy three overlapping appliances when one countertop oven covers most weekly meals. Review your typical weekly menu, then choose the appliance that cooks the most frequent dishes.</p>
+      <div class="qa"><h4>What size should a household of two choose?</h4><p>A mid-size unit that fits two portions in one batch usually beats a larger model that cooks one small batch at a time and wastes energy preheating.</p></div>
+      <div class="qa"><h4>Are easy-clean claims trustworthy?</h4><p>Check reviews mentioning basket washing. Non-stick coatings help, but crevices around heating elements still need occasional wiping while cool.</p></div>
+      <div class="qa"><h4>Can air fryers replace a full oven?</h4><p>For small meals yes; for roasting whole vegetables or large batches, a regular oven remains more practical.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-ereaders"><span>Next: E-readers vs tablets →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-ereaders" data-title="E-Readers vs Tablets">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Books &amp; Reading</span>
+      <h1>E-Readers vs. Tablets: Which Device Matches How You Actually Read?</h1>
+      <div class="meta"><span>November 28, 2026</span><span>5 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>The choice between a dedicated e-reader and a tablet comes down to reading environment and format mix. E-ink screens mimic paper, stay readable in sunlight and last weeks on a charge; tablets offer colour, illustrations, apps and web browsing at the cost of battery life and eye fatigue in long reading sessions.</p>
+      <h2>Choose an e-reader if</h2>
+      <ul class="check">
+        <li>You mostly read novels, non-fiction text and news articles.</li>
+        <li>You read in bed, by the pool or in bright rooms where glare matters.</li>
+        <li>Long battery life and lightweight daily carry matter more than apps.</li>
+        <li>Built-in adjustable warm light supports nighttime reading without a separate lamp.</li>
+      </ul>
+      <h2>Choose a tablet if</h2>
+      <ul class="check">
+        <li>Graphic novels, comics, magazines and illustrated books dominate your reading.</li>
+        <li>You switch between reading, video, note-taking and web browsing on one device.</li>
+        <li>Audiobooks and synced progress across apps are part of your routine.</li>
+      </ul>
+      <h2>Feature checklist for either device</h2>
+      <p>Weight for one-handed holding, storage for downloaded libraries, supported ebook formats, screen warmth controls, and how easily library books can be borrowed through public services. Readers who buy fewer than ten books a year rarely need premium storage or cellular models; Wi-Fi versions cover nearly all use cases.</p>
+      <div class="qa"><h4>Can a tablet replace an e-reader fully?</h4><p>It can access the same books, but screen glare and battery make long-form reading less comfortable; many readers own both for different settings.</p></div>
+      <div class="qa"><h4>Is a waterproof e-reader worth it?</h4><p>Worthwhile for bath, beach or kitchen reading; unnecessary if the device stays at a desk.</p></div>
+      <div class="qa"><h4>Should books be bought from one store only?</h4><p>Check which ebook ecosystem the device supports before committing; library compatibility varies by device family.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-skincare"><span>Next: Skincare basics →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-skincare" data-title="Beginner Skincare Guide">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Beauty &amp; Care</span>
+      <h1>Building a Beginner Skincare Routine from Popular Best Sellers</h1>
+      <div class="meta"><span>November 25, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Skincare best sellers earn their rank because they work for broad skin types, not because they contain exotic ingredients. A routine built slowly around cleanser, moisturizer and sunscreen handles most everyday concerns; additional actives are introduced only after the basics feel comfortable for several weeks.</p>
+      <h2>The three-layer core routine</h2>
+      <ul class="check">
+        <li><strong>Cleanser:</strong> gentle formulas suit dry and sensitive skin; foaming gel formulas suit oily skin. Avoid scrubbing cleansers, which damage the barrier.</li>
+        <li><strong>Moisturizer:</strong> creams hold water in dry skin; lighter lotions or gels suit oily skin. Apply to slightly damp skin.</li>
+        <li><strong>Sunscreen:</strong> daily application matters more than the brand. Choose a texture you will reapply, since consistency beats high price.</li>
+      </ul>
+      <h2>Adding actives without irritation</h2>
+      <p>Retinol, vitamin C, exfoliating acids and niacinamide each address specific concerns. Introduce one product at a time, every other evening at first, and wait two to four weeks before judging results or adding another active. Mixing several strong products at once is the most common reason beginner routines fail.</p>
+      <h2>Reading product labels on a budget</h2>
+      <p>Water, glycerin and gentle emollients do the heavy lifting in most moisturizers; fragrance and essential oils are common irritation sources for sensitive skin. When comparing reviews, prioritize comments from people describing their skin type rather than generic praise, and check that the listing indicates the size you receive, since prices can mislead per millilitre.</p>
+      <div class="qa"><h4>How many steps do beginners really need?</h4><p>Three core steps morning and evening cover the majority of skin needs; extra serums are optional additions later.</p></div>
+      <div class="qa"><h4>Does expensive mean effective?</h4><p>Not across categories. Effective ingredients appear at many price points; packaging and branding often drive the gap.</p></div>
+      <div class="qa"><h4>When should I see a professional instead of buying more products?</h4><p>Persistent redness, sudden breakouts, or conditions that worsen after several routines warrant a dermatologist visit rather than more trial products.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-coffee"><span>Next: Coffee makers →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-coffee" data-title="Coffee Maker Buying Guide">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Home &amp; Kitchen</span>
+      <h1>Coffee Makers Compared: Drip, Pour-Over, Espresso and Pod Machines</h1>
+      <div class="meta"><span>November 21, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Coffee appliance best sellers cluster around two lifestyles: the quick morning cup and the slow brewing ritual. Matching the machine to your morning pace saves money and counter space; buyers who purchase an espresso rig they use once a month are common in review sections.</p>
+      <h2>Which style fits your morning?</h2>
+      <ul class="check">
+        <li><strong>Drip machines:</strong> brew a carafe for multiple people; good for families; look for programmable start and warming-plate shutoff.</li>
+        <li><strong>Pod machines:</strong> fastest single cup; compare cost per capsule and compatibility before choosing; descaling ease matters.</li>
+        <li><strong>Pour-over and manual brewers:</strong> cheapest hardware, full control, but require grinder, time and technique.</li>
+        <li><strong>Espresso machines:</strong> highest skill and maintenance; look for steam wand quality and included accessories rather than peak pressure numbers alone.</li>
+      </ul>
+      <h2>Practical comparison points</h2>
+      <p>Water reservoir capacity, cleaning frequency, grinder quality for all-in-one machines, and the size of the footprint. Note that burr grinders produce more consistent coffee than blade grinders; if your budget is limited, spending on beans and a basic grinder usually improves results more than upgrading the brewer.</p>
+      <div class="qa"><h4>Pod machines or drip for one person?</h4><p>Pods win on speed and no leftover coffee; drip wins on lower long-term cost and less packaging waste.</p></div>
+      <div class="qa"><h4>How often do espresso machines need cleaning?</h4><p>Daily rinsing of the portafilter and a regular backflush/descale schedule keep the machine healthy; buyers who skip maintenance report bitter-tasting results within months.</p></div>
+      <div class="qa"><h4>Is a built-in grinder necessary?</h4><p>Convenient but harder to repair; separate grinders are easier to upgrade independently and suit evolving preferences.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-gifts-readers"><span>Next: Gifts for readers →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-gifts-readers" data-title="Gifts for Readers">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Books &amp; Reading</span>
+      <h1>Gifts for Readers: Ideas That Pair Well with Books</h1>
+      <div class="meta"><span>November 18, 2026</span><span>5 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Avid readers often have more unread books than free shelf space, so practical reading accessories make welcome gifts that complement, rather than compete with, their next title. The best gifts improve comfort, lighting or protection for books already loved.</p>
+      <h2>Ideas grouped by usefulness</h2>
+      <ul class="check">
+        <li><strong>Reading lights:</strong> clip-on warm-light models for nightstands and travel; check battery type and brightness levels.</li>
+        <li><strong>Book sleeves and covers:</strong> protect paperbacks in bags; pick sizes that fit common paperback dimensions.</li>
+        <li><strong>Bookmarks with personality:</strong> metal, magnetic or handcrafted options suit stocking stuffers alongside the main gift.</li>
+        <li><strong>Reading journals and trackers:</strong> for readers who log titles, a simple notebook with yearly spreads beats fancy unused planners.</li>
+        <li><strong>Blankets and seat cushions:</strong> comfort gifts for dedicated reading corners; choose machine-washable fabrics.</li>
+        <li><strong>Audiobook credits or membership gift cards:</strong> practical for commuting readers who listen rather than hold a book.</li>
+      </ul>
+      <h2>Gifting a book itself</h2>
+      <p>Check the reader's wish list or recent reviews first; duplicates are the most common book-gift miss. Pairing the chosen title with a small accessory (a light, sleeve or bookmark) signals thoughtfulness even if the author guess is imperfect.</p>
+      <div class="qa"><h4>What gifts work for people who read on a phone or tablet?</h4><p>Adjustable stands, blue-light-friendly screen protectors and clip-on lights for device reading; bookshelves serve them less.</p></div>
+      <div class="qa"><h4>Are e-reader covers safe as gifts?</h4><p>Only when the exact device model is known; covers are model-specific and won't fit other generations.</p></div>
+      <div class="qa"><h4>Low-budget options under a few dollars?</h4><p>Markers, reading trackers, nice pens and shelf-friendly decorative items all work well without shipping a large package.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-fitness"><span>Next: Home fitness essentials →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-fitness" data-title="Home Fitness on a Budget">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Sports &amp; Fitness</span>
+      <h1>Home Fitness on a Budget: Essentials That Earn Their Space</h1>
+      <div class="meta"><span>November 14, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>The most successful home fitness setups start small and grow with a consistent habit. Expensive machines arrive in spare rooms and become clothes racks when the purchase precedes the routine. A handful of versatile basics covers body-weight training, mobility and beginner strength work without occupying a full room.</p>
+      <h2>Starter essentials, in priority order</h2>
+      <ul class="check">
+        <li><strong>Exercise mat:</strong> provides grip and cushioning; thickness depends on floor hardness and joint sensitivity.</li>
+        <li><strong>Resistance bands and loops:</strong> cheap, storable; suit warm-ups, glute work and progressive body-weight moves.</li>
+        <li><strong>Adjustable dumbbells or kettlebells:</strong> one adjustable set replaces several fixed pairs; check weight range for future progression.</li>
+        <li><strong>Stability ball or balance pad:</strong> core and mobility work in minimal space.</li>
+        <li><strong>A timer or app routine:</strong> consistency tracking outperforms any single piece of equipment.</li>
+      </ul>
+      <h2>Space and neighbour checks</h2>
+      <p>Measure the unrolled mat footprint, consider dropping noise on floors below, and plan storage — items that fold or stack beat large stations for small apartments. Footwear: minimal supportive trainers work for most home workouts; specialized shoes matter for heavy lifting or running-specific routines.</p>
+      <div class="qa"><h4>When should I buy a larger machine?</h4><p>After at least eight to twelve weeks of regular training, when you know which movement you want to progress. Habit first, hardware second.</p></div>
+      <div class="qa"><h4>Cardio options without a treadmill?</h4><p>Bike trainers, jump ropes, stair routines and follow-along videos deliver effective cardio at a fraction of the cost and space.</p></div>
+      <div class="qa"><h4>How do I avoid overspending on accessories?</h4><p>Buy one item at a time, use it for a month, and add the next only if your current routine clearly calls for it.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-toys-age"><span>Next: Toys by age →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-toys-age" data-title="Toys by Age Guide">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Toys &amp; Games</span>
+      <h1>Toys and Games by Age: How to Choose Safe, Engaging Picks</h1>
+      <div class="meta"><span>November 10, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Age labels offer a general guide, but children develop at different paces, so the best toy matches current skills with a small stretch of challenge. Open-ended toys — blocks, art supplies, pretend-play sets and balls — adapt as children grow, which is why they consistently appear among long-lasting best sellers.</p>
+      <h2>Choosing by developmental stage</h2>
+      <ul class="check">
+        <li><strong>Infants under 12 months:</strong> high-contrast textures, soft rattles and squeezable toys; avoid small detachable parts; clean surfaces easily.</li>
+        <li><strong>Toddlers 1–3:</strong> stacking, shape sorting, push-along toys and sturdy art materials; check choking-hazard warnings carefully.</li>
+        <li><strong>Preschool 3–5:</strong> pretend play, simple puzzles, picture-story games and construction blocks with large pieces.</li>
+        <li><strong>School age 6–9:</strong> board games, building kits, craft sets and outdoor sports equipment that support rules and turn-taking.</li>
+        <li><strong>Tweens 10+:</strong> strategy games, creative STEM kits, musical items and hobbies matching stated interests rather than generic age assumptions.</li>
+      </ul>
+      <h2>Safety checklist for any purchase</h2>
+      <p>Verify stated age grading, secure battery compartments, non-toxic material notes, sturdiness of joints and edges, and whether small parts are removable. For families sharing toys across ages, keep the younger child's safety standard as the deciding filter. Reviews from parents describing long-term use reveal whether a toy survives repeated play sessions or breaks after the first week.</p>
+      <div class="qa"><h4>Are electronic toys better than simple ones?</h4><p>Engagement often fades faster for single-function electronic toys; open-ended physical toys support imagination over longer periods.</p></div>
+      <div class="qa"><h4>How many toys is enough?</h4><p>A rotating selection of ten to fifteen accessible items usually supports focused play better than an overflowing bin where nothing gets chosen.</p></div>
+      <div class="qa"><h4>Do I need to follow age labels strictly?</h4><p>Treat labels as safety and suitability guidance; adjust for the child's skills, while never downgrading safety requirements such as small-part warnings.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-wfh"><span>Next: WFH essentials →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-wfh" data-title="Work-from-Home Essentials">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Home Office</span>
+      <h1>Work-from-Home Essentials: A Practical Setup Checklist</h1>
+      <div class="meta"><span>November 6, 2026</span><span>6 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Remote-work setups are rarely limited by gadgets; most people hit diminishing returns after posture, lighting and cable basics are addressed. A functional desk lets elbows rest near desk height, the screen sits near eye level, and the chair supports the lower back. Build from those foundations outward.</p>
+      <h2>Core checklist, in order of priority</h2>
+      <ul class="check">
+        <li><strong>Chair support:</strong> adjustable seat height, lumbar support and armrest position; a cushion upgrade costs less than a full ergonomic chair.</li>
+        <li><strong>Monitor or laptop riser</strong> so the top of the screen sits at eye level, reducing neck strain.</li>
+        <li><strong>Lighting:</strong> a room light or desk lamp placed beside the screen, not behind it, to cut glare.</li>
+        <li><strong>Keyboard and mouse</strong> suited to hand size; split or ergonomic shapes help after long typing days.</li>
+        <li><strong>Cable management:</strong> a tray or clips prevent tangles under the desk and keep the area easy to clean.</li>
+        <li><strong>Audio:</strong> a dependable headset for meetings (see the <a href="#art-headphones">headphones guide</a>) rather than device speakers in shared homes.</li>
+        <li><strong>Notebook and pen</strong> away from the screen for taking notes without app switching.</li>
+      </ul>
+      <h2>What to defer</h2>
+      <p>Dual monitors, standing desks and specialty keyboards are valuable once daily habits reveal the specific limitation. Buy the deferred category after two weeks of noting which friction recurs most often; that evidence avoids purchases for problems you never actually encounter.</p>
+      <div class="qa"><h4>Standing desk or regular desk?</h4><p>A standing converter on a standard desk tests the preference cheaply before investing in a full motorized desk.</p></div>
+      <div class="qa"><h4>How important are webcams?</h4><p>Built-in laptop cameras suffice for most meetings; upgrade only when lighting quality or consistent video presence matters professionally.</p></div>
+      <div class="qa"><h4>How do I fit a workspace in a small apartment?</h4><p>Foldable desks, monitor arms and stored peripherals keep the work area reclaimable as living space outside work hours.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-smarthome"><span>Next: Smart-home starter kit →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-smarthome" data-title="Smart Home Starter Kit">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Electronics</span>
+      <h1>Building a Smart-Home Starter Kit Without Overbuying</h1>
+      <div class="meta"><span>November 2, 2026</span><span>5 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Smart-home devices deliver real convenience only when they automate a repeated daily action. The common regret pattern is buying many compatible gadgets first, then struggling with app fragmentation, passwords and firmware updates. Start with one routine, add one device, and expand only when the first device proves useful daily.</p>
+      <h2>Reasonable first additions</h2>
+      <ul class="check">
+        <li><strong>Smart speaker or display:</strong> voice timers, music and reminders; choose one ecosystem and keep it consistent across later purchases.</li>
+        <li><strong>Smart bulb for a frequently used room:</strong> scheduling and brightness control demonstrate the concept cheaply; confirm the bulb base fitting before ordering.</li>
+        <li><strong>Smart plug for energy-draining devices:</strong> turns ordinary lamps or small appliances into scheduled devices without replacing the appliance.</li>
+        <li><strong>Video doorbell or camera</strong> only if package safety or entry monitoring matters to your building.</li>
+        <li><strong>Thermostat or sensor</strong> in homes where heating/cooling costs are significant; compatibility with existing HVAC systems must be checked first.</li>
+      </ul>
+      <h2>Compatibility and privacy checks</h2>
+      <p>Confirm which voice platform and app family a device supports, whether local control remains available if cloud services change, and what data the device transmits. Secure default passwords with unique credentials, enable two-factor authentication on account apps, and review which devices actually listen or record.</p>
+      <div class="qa"><h4>Should every device be the same brand?</h4><p>Same ecosystem greatly simplifies routines and voice control; mixing brands works but adds manual steps.</p></div>
+      <div class="qa"><h4>Are smart locks worth it?</h4><p>Useful for households with shared access; verify door compatibility and power backup before installation.</p></div>
+      <div class="qa"><h4>How many devices should a starter kit include?</h4><p>Two or three connected items that serve one shared routine, such as lighting plus a speaker, are enough to evaluate the ecosystem before expanding.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-laptops"><span>Next: Laptop buying guide →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section data-view id="art-laptops" data-title="Laptop Buying Guide">
+  <div class="article">
+    <div class="article-head">
+      <span class="tag">Electronics</span>
+      <h1>Laptop Buying Guide for Students, Creators and Remote Workers</h1>
+      <div class="meta"><span>October 29, 2026</span><span>7 min read</span><span>Novique Editorial</span></div>
+    </div>
+    <div class="article-body">
+      <p>Laptop best sellers skew toward mainstream ultraportables because most users browse, write, attend video calls and stream — tasks that do not require flagship processors. Match the machine to your heaviest weekly task: documents and spreadsheets, photo editing, video editing, or gaming, and let that decide the spending tier.</p>
+      <h2>Spec checklist by priority</h2>
+      <ul class="check">
+        <li><strong>Memory (RAM):</strong> 16GB comfortably supports browser-heavy work and multitasking; 8GB suits lighter use and budget constraints.</li>
+        <li><strong>Storage:</strong> solid-state storage starts quickly and quiets workloads; 512GB suits most users, 256GB forces careful file management.</li>
+        <li><strong>Display:</strong> screen size drives weight; 13–14-inch balances portability, 15–16-inch suits content work; prioritize resolution and brightness over extra features for outdoor use.</li>
+        <li><strong>Battery life:</strong> compare real-world reviews rather than vendor estimates, especially for performance-class models.</li>
+        <li><strong>Ports:</strong> available USB-A, HDMI and headphone connections reduce dongle dependence daily.</li>
+        <li><strong>Keyboard and trackpad:</strong> key travel and layout matter more for typists than benchmark scores.</li>
+        <li><strong>Processor tier:</strong> mainstream chips cover office and study work; dedicated graphics matter for creative renders and games.</li>
+      </ul>
+      <h2>Three common-use profiles</h2>
+      <p><strong>Students and remote workers:</strong> prioritize weight, keyboard comfort and battery life; cloud storage supplements modest local storage. <strong>Creators:</strong> prioritize display colour accuracy, memory and sustained cooling; review output-specific tests, not generic benchmarks. <strong>Gamers:</strong> prioritize GPU cooling, display refresh rate and power delivery; expect heavier chassis and shorter battery life under gaming loads.</p>
+      <div class="qa"><h4>Buy now or wait for sales periods?</h4><p>New generations release on regular cycles; price drops on previous generations follow quickly, and student or seasonal promotions often offer accessories alongside discounts.</p></div>
+      <div class="qa"><h4>Mac or Windows for general use?</h4><p>Choose by software ecosystem and peripheral compatibility; both support mainstream office and study tasks, while specialized creative or engineering software can tip the decision.</p></div>
+      <div class="qa"><h4>How long should a typical laptop last?</h4><p>Four to six years of light-to-moderate use is realistic for well-maintained mainstream models; upgrades to RAM or storage extend life on upgradable designs.</p></div>
+      <div class="article-nav"><a href="#guides"><span>← All guides</span></a><a href="#art-methodology"><span>Next: How we read rankings →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATIC PAGES ================= -->
+<section data-view id="about">
+  <div class="page">
+    <span class="tag">About</span>
+    <h1>About Novique</h1>
+    <p>Novique is an independent buying-guides publication focused on one question: <em>which popular products are actually a good fit for the way people live?</em> We publish original, human-written guides across everyday categories — electronics, home and kitchen, beauty, reading, fitness, toys, accessories and home offices.</p>
+    <h2>Our editorial process</h2>
+    <ul>
+      <li><span><strong>Start from the use case.</strong> Guides open with who the product serves and what job it must do well, before comparing any model names.</span></li>
+      <li><span><strong>Compare features, not headlines.</strong> We translate specifications into practical consequences: weight in a bag, cleaning effort after use, noise in a small room, compatibility with existing devices.</span></li>
+      <li><span><strong>Read the review patterns.</strong> We look for recurring praise and repeated complaints in recent buyer reviews, the balance of ratings, and review recency.</span></li>
+      <li><span><strong>Flag upgrade traps.</strong> We note where a higher price buys convenience rather than capability, so readers can decide which extras justify the cost for them.</span></li>
+    </ul>
+    <h2>Independence</h2>
+    <p>Novique accepts no sponsored placements within its guides. When readers purchase through qualifying links on Amazon, Novique may earn a referral commission at no extra cost to the reader; this never determines which features are discussed or how recommendations are framed. See the <a href="#disclosure">affiliate disclosure</a> for details.</p>
+    <h2>The editorial team</h2>
+    <p>Articles are researched and written by the Novique editorial team, which brings together experience in product testing, consumer writing and home-office workflows. Guides are reviewed before publication and revised when category information changes.</p>
+    <p><a href="#contact">Contact the team →</a></p>
+  </div>
+</section>
+
+<section data-view id="contact">
+  <div class="page">
+    <span class="tag">Contact</span>
+    <h1>Contact Novique</h1>
+    <p>Questions about a guide, a correction, or a topic you'd like covered next? We read every message and typically reply within a few business days.</p>
+    <div class="note">
+      <p><strong>Email:</strong> <a href="mailto:its_blackish@proton.me">its_blackish@proton.me</a></p>
+      <p style="color:var(--muted);margin-bottom:0">For product-specific questions, include the guide title and the product or feature you're asking about. We do not sell products directly and cannot track orders; order questions go to the retailer where the purchase was made.</p>
+    </div>
+    <h2>What to expect</h2>
+    <ul>
+      <li><span>Corrections and factual updates applied to the affected guide.</span></li>
+      <li><span>Topic suggestions considered in the regular publishing schedule.</span></li>
+      <li><span>Review requests answered with guidance on which guide or checklist applies.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section data-view id="privacy">
+  <div class="page">
+    <span class="tag">Privacy Policy</span>
+    <h1>Privacy Policy</h1>
+    <p style="color:var(--faint)">Last updated: December 11, 2026</p>
+    <p>This Privacy Policy explains what information Novique collects, how it is used, and the choices available to visitors. Novique is a content publication; it does not offer user accounts, and it does not sell personal information.</p>
+    <h2>Information we collect</h2>
+    <ul>
+      <li><span><strong>Standard technical logs:</strong> like most websites, our hosting provider may record basic technical data such as browser type, device type, pages visited and referring URLs, used to keep the site available and secure.</span></li>
+      <li><span><strong>Contact messages:</strong> if you email us, we receive your email address and the message contents, used only to respond and follow up.</span></li>
+      <li><span><strong>No account data:</strong> Novique does not require registration and does not maintain user profiles.</span></li>
+    </ul>
+    <h2>Cookies and affiliate links</h2>
+    <p>Novique participates in the Amazon Associates Program. When you click an affiliate link, Amazon may set cookies in your browser to qualify the referral; these cookies are governed by Amazon's own privacy policy. We do not access or share that advertising data. You can control or block cookies through your browser settings at any time; doing so does not prevent you from reading the guides.</p>
+    <h2>Third-party links and services</h2>
+    <p>Our pages link to external retailers and may load fonts from third-party providers (such as Google Fonts). Those services operate under their own privacy policies; we are not responsible for their practices. We do not embed advertising trackers from ad networks.</p>
+    <h2>Children's privacy</h2>
+    <p>Novique content is directed to a general adult audience and does not knowingly collect personal information from children.</p>
+    <h2>Your choices</h2>
+    <ul>
+      <li><span>Disable cookies in your browser without losing access to article content.</span></li>
+      <li><span>Request that we delete any personal message you have sent, by emailing the address below.</span></li>
+      <li><span>Ask which technical records exist concerning your visit; where hosting providers retain logs, we will relay available information.</span></li>
+    </ul>
+    <h2>Contact</h2>
+    <p>Privacy questions: <a href="mailto:its_blackish@proton.me">its_blackish@proton.me</a></p>
+  </div>
+</section>
+
+<section data-view id="disclosure">
+  <div class="page">
+    <span class="tag">Affiliate Disclosure</span>
+    <h1>Affiliate Disclosure</h1>
+    <p style="color:var(--faint)">Last updated: December 11, 2026</p>
+    <div class="note">
+      <p><strong>Novique is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com and affiliated sites. As an Amazon Associate we earn from qualifying purchases.</strong></p>
+    </div>
+    <h2>What this means for readers</h2>
+    <p>When you click a link to Amazon from Novique and subsequently purchase a qualifying product, Amazon may pay us a referral commission. The price you pay is unchanged; the commission comes from the retailer's marketing budget. We also participate in comparable affiliate programs where indicated.</p>
+    <h2>How it affects our content</h2>
+    <ul>
+      <li><span>Commissions never determine which products are discussed, which features are emphasized, or whether a guide notes a drawback.</span></li>
+      <li><span>Guides compare categories and buying criteria rather than ranking specific paid placements.</span></li>
+      <li><span>Prices, availability and product specifications change; verify details on the retailer page before purchasing.</span></li>
+    </ul>
+    <h2>Editorial independence</h2>
+    <p>Our writers and reviewers aim to present practical trade-offs honestly. A product that suits one household may not suit another, and our guides are built around matching features to situations rather than promoting a single choice.</p>
+    <h2>Required clarity</h2>
+    <p>Per applicable advertising guidance, this disclosure is shown so visitors understand the commercial relationship before clicking any link. Questions about specific links can be directed to <a href="mailto:its_blackish@proton.me">its_blackish@proton.me</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="assets/novique-mark.png" alt="Novique emblem"><strong style="color:#fff;font-family:'Source Serif 4',serif;font-size:1.15rem">Novique</strong></div>
+        <p style="font-size:.86rem;color:var(--faint);max-width:280px;margin-top:12px">Discover Better. Choose Smarter. Original best-seller guides and practical buying checklists across everyday categories.</p>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <a href="#guides"><span>All guides</span></a>
+        <a href="#cat-electronics"><span>Electronics</span></a>
+        <a href="#cat-home"><span>Home &amp; Kitchen</span></a>
+        <a href="#cat-beauty"><span>Beauty &amp; Care</span></a>
+        <a href="#cat-books"><span>Books &amp; Reading</span></a>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <a href="#about"><span>About</span></a>
+        <a href="#contact"><span>Contact</span></a>
+        <a href="#disclosure"><span>Affiliate Disclosure</span></a>
+        <a href="#privacy"><span>Privacy Policy</span></a>
+      </div>
+    </div>
+    <div class="fine">
+      <p><strong>Disclosure:</strong> As an Amazon Associate, Novique earns from qualifying purchases. Recommendations reflect editorial judgment and are not influenced by commissions.</p>
+      <p>© 2026 Novique. All rights reserved. Product names and marks belong to their respective owners; this site is not affiliated with Amazon.com, Inc.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------------- Data ---------------- */
+const GUIDES = [
+  {id:'art-methodology', cat:'Methodology', date:'Dec 8, 2026', read:'6 min', title:'How to Read Best-Seller Ranks Without Being Misled', desc:'Rank, rating count and review recency — the five signals that separate genuinely useful products from short-lived trends.'},
+  {id:'art-headphones', cat:'Electronics', date:'Dec 5, 2026', read:'7 min', title:'Wireless Headphones Buying Guide: 9 Things to Compare', desc:'Battery, fit, call quality, noise cancelling and multipoint — a checklist before you compare models.'},
+  {id:'art-airfryer', cat:'Home & Kitchen', date:'Dec 2, 2026', read:'6 min', title:'Air Fryers and Healthy Cooking Appliances: What to Know', desc:'Capacity, cleaning, footprint and controls: choose a countertop appliance that fits how you actually cook.'},
+  {id:'art-ereaders', cat:'Books & Reading', date:'Nov 28, 2026', read:'5 min', title:'E-Readers vs. Tablets: Which Device Matches How You Read?', desc:'E-ink comfort for long books versus tablets for comics, magazines and audiobooks.'},
+  {id:'art-skincare', cat:'Beauty & Care', date:'Nov 25, 2026', read:'6 min', title:'A Beginner’s Guide to a Sensible Skincare Routine', desc:'Cleanser, moisturizer and sunscreen first; actives added slowly, one at a time.'},
+  {id:'art-coffee', cat:'Home & Kitchen', date:'Nov 21, 2026', read:'6 min', title:'Coffee Makers Compared: Drip, Pour-Over, Espresso and Pod', desc:'Match the brewer to your morning pace and budget, including long-term cost per cup.'},
+  {id:'art-gifts-readers', cat:'Books & Reading', date:'Nov 18, 2026', read:'5 min', title:'Gifts for Readers: Ideas That Pair Well with Books', desc:'Lights, sleeves, trackers and comfort items that improve the reading experience.'},
+  {id:'art-fitness', cat:'Sports & Fitness', date:'Nov 14, 2026', read:'6 min', title:'Home Fitness on a Budget: Essentials That Earn Their Space', desc:'Start with a mat, bands and one adjustable set; add machines only after the habit sticks.'},
+  {id:'art-toys-age', cat:'Toys & Games', date:'Nov 10, 2026', read:'6 min', title:'Toys and Games by Age: Safe, Engaging Picks', desc:'Development-stage guidance and a safety checklist for every age range.'},
+  {id:'art-wfh', cat:'Home Office', date:'Nov 6, 2026', read:'6 min', title:'Work-from-Home Essentials: A Practical Setup Checklist', desc:'Posture, lighting, audio and cables before any premium gadget purchase.'},
+  {id:'art-smarthome', cat:'Electronics', date:'Nov 2, 2026', read:'5 min', title:'Building a Smart-Home Starter Kit Without Overbuying', desc:'One routine, two or three compatible devices, compatibility and privacy checks.'},
+  {id:'art-laptops', cat:'Electronics', date:'Oct 29, 2026', read:'7 min', title:'Laptop Buying Guide for Students, Creators and Remote Workers', desc:'RAM, storage, display, ports and battery compared by the workload you run weekly.'}
+];
+
+const CATS = [
+  {id:'cat-electronics', name:'Electronics', desc:'Headphones, laptops, smart-home gear and e-readers, compared by use case.'},
+  {id:'cat-home', name:'Home & Kitchen', desc:'Cooking appliances, coffee setups and everyday tools that earn counter space.'},
+  {id:'cat-beauty', name:'Beauty & Care', desc:'Sensible skincare routines and product-label reading for beginners.'},
+  {id:'cat-books', name:'Books & Reading', desc:'E-readers, tablets and gifts for people who read every day.'},
+  {id:'cat-outdoors', name:'Sports & Fitness', desc:'Budget home-workout essentials for building the habit first.'},
+  {id:'cat-toys', name:'Toys & Games', desc:'Age-appropriate picks and safety checkpoints that last beyond week one.'},
+  {id:'cat-fashion', name:'Fashion & Accessories', desc:'Fabrics, sizing and gift-safe staples before you click buy.'},
+  {id:'cat-office', name:'Home Office', desc:'Ergonomics, cables and focus-friendly setups for remote work and study.'}
+];
+
+const STEPS = [
+  {n:'1', title:'Read the ranking, not just the headline', desc:'Best-seller rank reflects recent sales velocity, not quality. We cross-check ratings, review counts and how recent the reviews are.'},
+  {n:'2', title:'Compare features that matter to you', desc:'Every guide turns a category into a short checklist: size, budget range, power, compatibility and real-world trade-offs.'},
+  {n:'3', title:'Flag the upgrade traps', desc:'We note where paying more buys convenience rather than capability, so budget shoppers and splurge shoppers both land well.'}
+];
+
+const ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+
+function guideRow(g){
+  return '<a class="row reveal" href="#'+g.id+'">'
+    + '<span class="glyph">'+ICON+'</span>'
+    + '<span class="rbody"><span class="tag">'+g.cat+'</span><h3>'+g.title+'</h3><p>'+g.desc+'</p><span class="meta"><span>'+g.date+'</span><span>'+g.read+' read</span></span></span>'
+    + '<span class="rarrow">→</span></a>';
+}
+function catRow(c){
+  return '<a class="row reveal" href="#'+c.id+'">'
+    + '<span class="glyph">'+ICON+'</span>'
+    + '<span class="rbody"><h3>'+c.name+'</h3><p>'+c.desc+'</p></span>'
+    + '<span class="rarrow">→</span></a>';
+}
+function stepRow(s){
+  return '<div class="row reveal"><span class="step-num">'+s.n+'</span>'
+    + '<span class="rbody"><h3>'+s.title+'</h3><p>'+s.desc+'</p></span><span></span></div>';
+}
+
+document.getElementById('home-latest').innerHTML = GUIDES.slice(0,6).map(guideRow).join('');
+document.getElementById('home-cats').innerHTML = CATS.map(catRow).join('');
+document.getElementById('home-steps').innerHTML = STEPS.map(stepRow).join('');
+document.getElementById('guide-index').innerHTML = GUIDES.map(guideRow).join('');
+document.getElementById('cat-index').innerHTML = CATS.map(catRow).join('');
+document.querySelectorAll('[data-list]').forEach(el=>{
+  const ids = el.getAttribute('data-list').split(',');
+  el.innerHTML = ids.map(id => guideRow(GUIDES.find(g=>g.id===id))).join('');
+});
+
+/* ---------- Floating product line-icons on the dark stage ---------- */
+const ICONS=[
+ '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="7" rx="2"/><rect x="16.5" y="13" width="4.5" height="7" rx="2"/>',
+ '<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+ '<path d="m12 2 2.6 5.6L20.5 9l-4.5 4 1.1 6.4L12 16.3 6.9 19.4 8 13 3.5 9l5.9-1.4L12 2Z"/>',
+ '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M12 9v11M4 13.5h16M12 9s-4.5 0-4.5-2.6S12 9 12 9Zm0 0s4.5 0 4.5-2.6S12 9 12 9Z"/>',
+ '<path d="M5 7h11v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7Z"/><path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2"/>',
+ '<circle cx="12" cy="13" r="6"/><path d="M9.5 3h5M9.5 23h5M12 10.5v2.5l2 1.5"/>',
+ '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+ '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8l1.5-3.5h5L16 8"/><circle cx="12" cy="14" r="3.4"/>',
+ '<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="15.5" r="3"/><circle cx="12" cy="7.5" r="1"/>',
+ '<path d="M9 3h6l3 7H6l3-7Z"/><path d="M12 10v6M8 21h8"/>',
+ '<rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 12h.01M11 12h.01M15 12h.01M9 15h6"/>'
+];
+const FLOATS=[
+ {i:0,x:'5%',  y:'20%', s:48, d:30, t:9,  o:.58},
+ {i:1,x:'87%', y:'13%', s:54, d:40, t:11, o:.52},
+ {i:2,x:'78%', y:'46%', s:34, d:24, t:8,  o:.52},
+ {i:3,x:'9%',  y:'60%', s:42, d:34, t:10, o:.46},
+ {i:4,x:'91%', y:'76%', s:44, d:28, t:9,  o:.46},
+ {i:5,x:'22%', y:'84%', s:36, d:20, t:12, o:.42},
+ {i:6,x:'68%', y:'86%', s:40, d:32, t:10, o:.42},
+ {i:7,x:'3%',  y:'42%', s:34, d:22, t:9,  o:.42},
+ {i:8,x:'93%', y:'33%', s:30, d:18, t:11, o:.42},
+ {i:9,x:'36%', y:'8%',  s:32, d:24, t:8,  o:.36},
+ {i:10,x:'55%',y:'68%', s:30, d:16, t:10, o:.36},
+ {i:1,x:'30%', y:'34%', s:26, d:12, t:12, o:.28}
+];
+(function(){
+  const layer=document.getElementById('floats');
+  [{x:'6%',y:'8%',s:520,d:-0.16,delay:'0s'},{x:'68%',y:'26%',s:460,d:0.10,delay:'-6s'},{x:'34%',y:'74%',s:580,d:0.07,delay:'-11s'}].forEach(o=>{
+    const el=document.createElement('div');
+    el.className='orb';
+    el.style.left=o.x; el.style.top=o.y;
+    el.style.width=o.s+'px'; el.style.height=o.s+'px';
+    el.dataset.speed=o.d; el.style.animationDelay=o.delay;
+    layer.appendChild(el);
+  });
+  FLOATS.forEach(f=>{
+    const w=document.createElement('div');
+    w.className='flo';
+    w.style.left=f.x; w.style.top=f.y; w.style.opacity=f.o; w.dataset.depth=f.d;
+    w.innerHTML='<i><svg width="'+f.s+'" height="'+f.s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'+ICONS[f.i]+'</svg></i>';
+    const inner=w.querySelector('i');
+    inner.style.setProperty('--t',f.t+'s');
+    inner.style.animationDelay=(-Math.random()*f.t)+'s';
+    layer.appendChild(w);
+  });
+  for(let i=0;i<18;i++){
+    const d=document.createElement('div');
+    d.className='dust';
+    const size=1+Math.random()*2.2;
+    d.style.width=size+'px'; d.style.height=size+'px';
+    d.style.left=(Math.random()*100)+'%';
+    d.style.top=(Math.random()*100)+'%';
+    d.style.setProperty('--d',(4+Math.random()*8)+'s');
+    d.style.animationDelay=(-Math.random()*8)+'s';
+    layer.appendChild(d);
+  }
+})();
+
+/* ---------- Spotlight + pointer parallax + scroll flow ---------- */
+const spot=document.getElementById('spotlight');
+const floatEls=[...document.querySelectorAll('.flo')];
+window.addEventListener('mousemove',(e)=>{
+  const nx=e.clientX/innerWidth-0.5, ny=e.clientY/innerHeight-0.5;
+  spot.style.setProperty('--mx',e.clientX+'px');
+  spot.style.setProperty('--my',e.clientY+'px');
+  floatEls.forEach(el=>{
+    const d=parseFloat(el.dataset.depth);
+    el.style.transform='translate3d('+(-nx*d/16)+'px,'+(-ny*d/16)+'px,0)';
+  });
+});
+
+const progress=document.getElementById('scroll-progress');
+let ticking=false;
+function onScroll(){
+  const y=window.scrollY;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?(y/max*100):0)+'%';
+  document.querySelectorAll('.orb').forEach(o=>{
+    o.style.translate='0 '+(y*parseFloat(o.dataset.speed))+'px';
+  });
+  floatEls.forEach(el=>{
+    el.style.translate='0 '+(y*parseFloat(el.dataset.depth)/140)+'px';
+  });
+  ticking=false;
+}
+window.addEventListener('scroll',()=>{
+  if(!ticking){ requestAnimationFrame(onScroll); ticking=true; }
+},{passive:true});
+
+/* ---------- Row tilt ---------- */
+document.querySelectorAll('.row').forEach(row=>{
+  row.addEventListener('mousemove',function(e){
+    const r=this.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
+    this.style.transform='perspective(700px) rotateY('+(px*4)+'deg) rotateX('+(-py*3)+'deg) translateX(8px)';
+  });
+  row.addEventListener('mouseleave',function(){ this.style.transform=''; });
+});
+
+/* ---------- Click sparkle ---------- */
+document.addEventListener('click',(e)=>{
+  for(let i=0;i<8;i++){
+    const s=document.createElement('span');
+    s.className='spark';
+    s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    document.body.appendChild(s);
+    const ang=(Math.PI*2*i)/8, dist=24+Math.random()*24;
+    s.animate([
+      {transform:'translate(0,0) scale(1)',opacity:1},
+      {transform:'translate('+(Math.cos(ang)*dist)+'px,'+(Math.sin(ang)*dist)+'px) scale(.2)',opacity:0}
+    ],{duration:520+Math.random()*240,easing:'cubic-bezier(.2,.7,.3,1)'});
+    setTimeout(()=>s.remove(),850);
+  }
+});
+
+/* ---------- Scroll reveal with stagger ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.08});
+function observeReveals(){
+  document.querySelectorAll('.rows').forEach(container=>{
+    container.querySelectorAll('.reveal').forEach((el,i)=>{ el.style.transitionDelay=(i*60)+'ms'; });
+  });
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* ---------- Router ---------- */
+function show(hash){
+  let id=hash.replace('#','')||'home';
+  if(!document.getElementById(id)) id='home';
+  document.querySelectorAll('[data-view]').forEach(r=>r.classList.toggle('active',r.id===id));
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.getAttribute('data-nav')===id));
+  const node=document.getElementById(id);
+  document.title=(node.getAttribute('data-title')||node.querySelector('h1')?.textContent||'Novique')+' | Novique';
+  window.scrollTo({top:0,behavior:'smooth'});
+  observeReveals();
+}
+window.addEventListener('hashchange',()=>show(location.hash));
+observeReveals();
+show(location.hash);
+</script>
+</body>
+</html>
